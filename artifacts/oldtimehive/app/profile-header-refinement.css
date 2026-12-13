@@ -708,6 +708,9 @@
   line-height:1.25;
 }
 #app .profile-screen .profile-simple-hero.profile-no-cover .profile-cover { display:none !important; }
+#app .profile-screen .profile-simple-hero .profile-topbar { pointer-events:none; }
+#app .profile-screen .profile-simple-hero .profile-topbar > button,
+#app .profile-screen .profile-simple-hero .profile-topbar-actions > button { pointer-events:auto; }
 
 /* Very narrow phones: keep the centered identity row shrinkable at 320px. */
 @media (max-width:360px) {

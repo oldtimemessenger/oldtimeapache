@@ -4219,7 +4219,7 @@ test(process.env.OLDTIME_STORY_REPLY_ONLY === "1"
       return { noteBottom: note.bottom, photoTop: photo.top };
     });
     assert.ok(notePlacement.noteBottom < notePlacement.photoTop, "the saved Note should sit above the profile photo");
-    assert.equal(await page.locator(".profile-screen").evaluate(element => getComputedStyle(element).backgroundColor), "rgb(255, 255, 255)");
+    assert.equal(await page.locator(".profile-screen").evaluate(element => getComputedStyle(element).backgroundColor), "rgb(5, 6, 9)");
     assert.equal(await page.locator('[data-testid="quote-strip"], [data-testid="quote-viewer"], [data-quote-open]').count(), 0,
       "the profile has no Quote shelf or Quote viewer");
     assert.equal(await page.locator('[data-collection-create], [data-collection-open]').count(), 0);
@@ -4283,8 +4283,8 @@ test(process.env.OLDTIME_STORY_REPLY_ONLY === "1"
       assert.ok(placement.visible, `${selector} must stay above bottom navigation on a short phone`);
       assert.ok(placement.clickable, `${selector} must not be covered by another element`);
       assert.equal(placement.backgroundImage, "none");
-      assert.equal(placement.backgroundColor, "rgb(20, 86, 217)");
-      assert.equal(placement.color, "rgb(255, 255, 255)");
+      assert.equal(placement.backgroundColor, "rgb(245, 246, 250)");
+      assert.equal(placement.color, "rgb(8, 9, 12)");
     }
     if (process.env.OLDTIME_THEME_SCREENSHOTS) {
       await page.screenshot({ path: "/tmp/oldtime-profile-editor-save.png" });
@@ -4459,17 +4459,18 @@ test(process.env.OLDTIME_STORY_REPLY_ONLY === "1"
       [...element.children].map(child => child.matches("[data-like]") ? "like"
         : child.matches("[data-repost]") ? "repost"
           : child.matches("[data-comment]") ? "comment"
+          : child.matches(".ot-view-metric") ? "views"
             : child.matches("[data-save]") ? "save"
               : child.matches("[data-share]") ? "share" : "unknown")
-    ), ["like", "repost", "comment", "save", "share"],
-    "Community action positions match the attached screenshot");
+    ), ["like", "repost", "comment", "views", "save", "share"],
+    "Community actions include the views metric in the correct position");
     const communitySharePath = await page.locator('[data-testid="card-community-post-browser-repost-post"] .community-post-actions [data-share] .navic path').getAttribute("d");
     assert.equal(communitySharePath, homeSharePath,
       "Community posts use the same curved forward-arrow share icon as Home");
     const communityIconStyle = await page.locator('[data-testid="card-community-post-browser-repost-post"] .community-post-actions').evaluate(element =>
       [...element.querySelectorAll("svg")].map(svg => [svg.getAttribute("fill"), svg.getAttribute("stroke-width"), svg.getAttribute("stroke-linecap")])
     );
-    assert.equal(communityIconStyle.length, 5);
+    assert.equal(communityIconStyle.length, 6);
     assert.ok(communityIconStyle.every(([fill, width, cap]) => fill === "none" && width === "1.75" && cap === "round"),
       "Community social icons use consistent thin rounded outlines while unselected");
     const communitySave = page.locator('[data-testid="card-community-post-browser-repost-post"] .community-post-actions [data-save]');
